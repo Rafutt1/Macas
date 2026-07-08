@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Gracias por tu compra! · Healthy Superfoods</title>
+<meta name="robots" content="noindex">
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-11025197386"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-11025197386');
+  gtag('config', 'G-N5P1NHBZ47');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus:wght@400;500;600&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --tinta:#F6F1E6;--carbon:#FFFDF7;--matcha:#137165;--matcha-suave:#0F5F55;
+  --oro:#B9902F;--crema:#2B2A24;--niebla:#7A7466;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:radial-gradient(55% 40% at 50% 0%, rgba(19,113,101,.12) 0%, transparent 70%), var(--tinta);
+  color:var(--crema);font-family:'Figtree',sans-serif;min-height:100vh;
+  display:flex;align-items:center;justify-content:center;padding:40px 20px;
+}
+.caja{max-width:560px;width:100%;text-align:center}
+.check{
+  width:88px;height:88px;margin:0 auto 1.6rem;border-radius:50%;
+  border:2px solid var(--matcha);display:flex;align-items:center;justify-content:center;
+  animation:pop .5s cubic-bezier(.2,1.4,.4,1) .2s both;
+}
+.check svg{width:44px;height:44px;stroke:var(--matcha);stroke-width:3;fill:none;
+  stroke-dasharray:60;stroke-dashoffset:60;animation:dibujar .6s ease .6s forwards}
+@keyframes pop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes dibujar{to{stroke-dashoffset:0}}
+.reloj{border-color:var(--oro)}
+.reloj span{font-size:2.4rem}
+h1{font-family:'Marcellus',serif;font-weight:500;font-size:1.9rem;letter-spacing:.06em;margin-bottom:.8rem}
+.sub{color:var(--niebla);font-size:1rem;margin-bottom:1.8rem}
+.producto{width:150px;margin:0 auto 1.6rem;display:block;filter:drop-shadow(0 20px 36px rgba(0,0,0,.6))}
+.panel{
+  background:var(--carbon);border:1px solid rgba(185,144,47,.35);border-radius:14px;
+  padding:26px;text-align:left;margin-bottom:1.6rem;
+}
+.paso{display:flex;gap:14px;padding:10px 0;font-size:.92rem;color:var(--niebla)}
+.paso b{color:var(--crema);display:block;font-size:.95rem}
+.paso .n{
+  font-family:'IBM Plex Mono',monospace;color:var(--oro);flex:none;
+  border:1px solid rgba(185,144,47,.5);border-radius:50%;width:28px;height:28px;
+  display:flex;align-items:center;justify-content:center;font-size:.8rem;
+}
+.ref{font-family:'IBM Plex Mono',monospace;font-size:.8rem;color:var(--niebla);margin-bottom:2rem}
+.ref b{color:var(--matcha-suave)}
+.btn-wa{
+  display:inline-block;background:#25D366;color:#fff;font-weight:700;text-decoration:none;
+  border-radius:999px;padding:15px 34px;font-size:.95rem;
+}
+.volver{display:block;margin-top:1.4rem;color:var(--niebla);font-size:.85rem}
+.volver a{color:var(--oro)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}
+.check svg{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div class="caja">
+  <div class="check" id="icono">
+    <svg viewBox="0 0 52 52"><path d="M14 27 L23 36 L38 18"/></svg>
+  </div>
+  <h1 id="titulo">¡GRACIAS POR TU COMPRA!</h1>
+  <p class="sub" id="subtitulo">Tu pago fue aprobado. Ya estamos preparando tu Maca Peruana Orgánica. 🌱</p>
+
+  <img class="producto" src="assets/img/am500.webp" alt="Maca Peruana Orgánica 500 g">
+
+  <div class="panel">
+    <div class="paso"><span class="n">1</span><div><b>Confirmación</b>Recibirás el comprobante de Mercado Pago en tu correo.</div></div>
+    <div class="paso"><span class="n">2</span><div><b>Empaque</b>Preparamos tu pedido en 24 horas hábiles.</div></div>
+    <div class="paso"><span class="n">3</span><div><b>Envío</b>Te mandamos tu número de guía por WhatsApp para rastrearlo.</div></div>
+  </div>
+
+  <p class="ref" id="refLinea" style="display:none">Referencia de tu pedido: <b id="refValor"></b></p>
+
+  <a class="btn-wa" href="https://wa.me/522281846069?text=Hola%2C%20acabo%20de%20comprar%20Matcha%20en%20su%20sitio%20%F0%9F%8D%B5" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+  <p class="volver"><a href="/">← Volver al sitio</a></p>
+</div>
+
+<script>
+const params = new URLSearchParams(location.search);
+const monto = parseFloat(params.get("monto")) || 0;
+const ref = params.get("ref") || "";
+const pendiente = params.has("pendiente") ||
+  ["pending", "in_process"].includes(params.get("status") || params.get("collection_status"));
+
+if (ref) {
+  document.getElementById("refLinea").style.display = "block";
+  document.getElementById("refValor").textContent = ref;
+}
+
+if (pendiente) {
+  // Pago OXXO / SPEI aún no acreditado
+  const icono = document.getElementById("icono");
+  icono.classList.add("reloj");
+  icono.innerHTML = "<span>🕐</span>";
+  document.getElementById("titulo").textContent = "¡YA CASI ES TUYA!";
+  document.getElementById("subtitulo").textContent =
+    "Recibimos tu pedido. En cuanto se acredite tu pago en OXXO o por SPEI, empezamos a prepararlo. Guarda tu comprobante.";
+} else {
+  // Conversión: solo pagos APROBADOS
+  try {
+    gtag('event', 'purchase', {
+      currency: 'MXN',
+      value: monto,
+      transaction_id: ref || ('MTC-' + Date.now())
+    });
+    if (typeof fbq === "function") {
+      fbq('track', 'Purchase', { currency: 'MXN', value: monto });
+    }
+  } catch (e) {}
+}
+</script>
+</body>
+</html>
